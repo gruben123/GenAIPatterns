@@ -14,3 +14,13 @@ class TestFactory(unittest.TestCase):
 
         self.assertEqual(llm.model_name, "gemini-3.8-flash")
         self.assertTrue(isinstance(llm, GoogleLLM))  # Check if it returns an object
+
+    def test_factory_raises_value_error_for_unknown_provider(self):
+        factory = LLMFactory()
+
+        with self.assertRaises(ValueError) as context:
+            factory.create_llm(
+                provider_name="unknown", model_name="some-model", temperature=0.5
+            )
+
+        self.assertIn("Unknown LLM provider", str(context.exception))
