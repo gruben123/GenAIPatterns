@@ -1,15 +1,12 @@
 import sys
 
 from langchain_core.messages import HumanMessage, AIMessage, BaseMessage, SystemMessage
-
 from langgraph.graph import START, END, StateGraph
-
 
 from dotenv import load_dotenv
 from llm.factory import LLMFactory as factory
 from llm.gemini_flash import GoogleLLM
 from prompt import get_participants_prompt, get_manager_prompt
-
 from state.group_chat_state import GroupChatState
 from helpers.route import Route
 
@@ -23,7 +20,6 @@ llm = factory.create_llm(
     provider_name="google", model_name=MODEL_NAME, temperature=0.5
 ).generate_LLM(Route)
 # llm = ChatGoogleGenerativeAI(model=MODEL_NAME, temperature=0.5)
-print("hello")
 
 
 def render_transcript(messages: list[BaseMessage]) -> str:
@@ -128,8 +124,6 @@ if __name__ == "__main__":
         " ".join(sys.argv[1:])
         or "Plan a 3-day trip to Matehuala, MX on a modest budget."
     )
-
-    print(f"The topic is: {topic}")
 
     app = build_graph()
     final_state = app.invoke(  # invoke returns the final state dictionary
