@@ -4,7 +4,7 @@ from unittest.mock import patch
 from langgraph.graph import END
 from langchain_core.messages import AIMessage, HumanMessage
 
-from helpers.route import Route
+from models.route import Route
 from src.agents.groupchat import (
     manager,
     route_from_manager,

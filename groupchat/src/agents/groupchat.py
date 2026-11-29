@@ -8,7 +8,7 @@ from llm.factory import LLMFactory as factory
 from llm.gemini_flash import GoogleLLM
 from prompt import get_participants_prompt, get_manager_prompt
 from state.group_chat_state import GroupChatState
-from helpers.route import Route
+from models.route import Route
 
 load_dotenv()
 
