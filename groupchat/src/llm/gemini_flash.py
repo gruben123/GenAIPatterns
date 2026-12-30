@@ -1,7 +1,7 @@
 from langchain_google_genai import ChatGoogleGenerativeAI
 from pydantic import BaseModel
 
-from llm.llm_provider import LLMProvider
+from src.llm.llm_provider import LLMProvider
 
 
 class GoogleLLM(LLMProvider):

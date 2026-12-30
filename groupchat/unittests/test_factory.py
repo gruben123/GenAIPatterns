@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from llm.gemini_flash import GoogleLLM
+from src.llm.gemini_flash import GoogleLLM
 from src.llm.factory import LLMFactory
 
 

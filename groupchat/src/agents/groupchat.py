@@ -4,11 +4,11 @@ from langchain_core.messages import HumanMessage, AIMessage, BaseMessage, System
 from langgraph.graph import START, END, StateGraph
 
 from dotenv import load_dotenv
-from llm.factory import LLMFactory as factory
-from llm.gemini_flash import GoogleLLM
-from prompt import get_participants_prompt, get_manager_prompt
-from state.group_chat_state import GroupChatState
-from models.route import Route
+from src.llm.factory import LLMFactory as factory
+from src.llm.gemini_flash import GoogleLLM
+from src.prompt import get_participants_prompt, get_manager_prompt
+from src.state.group_chat_state import GroupChatState
+from src.models.route import Route
 
 load_dotenv()
 

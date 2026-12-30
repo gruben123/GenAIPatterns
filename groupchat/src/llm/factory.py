@@ -1,5 +1,5 @@
-from llm.gemini_flash import GoogleLLM
-from llm.llm_provider import LLMProvider
+from src.llm.gemini_flash import GoogleLLM
+from src.llm.llm_provider import LLMProvider
 
 
 class LLMFactory:
