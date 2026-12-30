@@ -1,0 +1,115 @@
+{
+  "nodes": [
+    {
+      "id": "__start__",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "__start__"
+      }
+    },
+    {
+      "id": "manager",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "manager"
+      }
+    },
+    {
+      "id": "Researcher",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "Researcher"
+      }
+    },
+    {
+      "id": "Writer",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "Writer"
+      }
+    },
+    {
+      "id": "Critic",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "Critic"
+      }
+    },
+    {
+      "id": "__end__"
+    }
+  ],
+  "edges": [
+    {
+      "source": "Critic",
+      "target": "manager"
+    },
+    {
+      "source": "Researcher",
+      "target": "manager"
+    },
+    {
+      "source": "Writer",
+      "target": "manager"
+    },
+    {
+      "source": "__start__",
+      "target": "manager"
+    },
+    {
+      "source": "manager",
+      "target": "Critic",
+      "conditional": true
+    },
+    {
+      "source": "manager",
+      "target": "Researcher",
+      "conditional": true
+    },
+    {
+      "source": "manager",
+      "target": "Writer",
+      "conditional": true
+    },
+    {
+      "source": "manager",
+      "target": "__end__",
+      "conditional": true
+    },
+    {
+      "source": "manager",
+      "target": "manager",
+      "conditional": true
+    }
+  ]
+}

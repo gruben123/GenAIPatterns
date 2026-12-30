@@ -4,9 +4,8 @@ from langchain_core.messages import HumanMessage, AIMessage, BaseMessage, System
 from langgraph.graph import START, END, StateGraph
 
 from dotenv import load_dotenv
-from src.helpers.create_graph_image import render
+from src.helpers.create_graph_image import render, render_text
 from src.llm.factory import LLMFactory as factory
-from src.llm.gemini_flash import GoogleLLM
 from src.prompt import (
     get_participants_prompt,
     get_manager_prompt,
@@ -153,6 +152,8 @@ if __name__ == "__main__":
     )
 
     app = build_graph()
+    render(app)  # render the graph as a PNG image
+    render_text(app)  # render the graph as text
     final_state = app.invoke(  # invoke returns the final state dictionary
         {"messages": [HumanMessage(content=topic)], "next_speaker": "", "turns": 0},
         config={
@@ -165,5 +166,3 @@ if __name__ == "__main__":
     print("=" * 70)
 
     print(render_transcript(final_state["messages"]))
-
-    render(app)
