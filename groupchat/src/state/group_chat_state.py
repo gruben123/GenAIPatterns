@@ -7,3 +7,4 @@ class GroupChatState(TypedDict):
     messages: Annotated[list[BaseMessage], add_messages]
     next_speaker: str
     turns: int
+    twice_invoked_in_a_row: bool

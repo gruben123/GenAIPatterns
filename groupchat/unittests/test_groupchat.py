@@ -10,6 +10,7 @@ from src.agents.groupchat import (
     route_from_manager,
     make_participant,
     render_transcript,
+    check_same_participant_called_twice_in_row,
 )
 
 
@@ -52,6 +53,32 @@ class TestGroupChatManager(unittest.TestCase):
 
         self.assertEqual(result["next_speaker"], "Critic")
 
+    @patch("src.agents.groupchat.manager_llm")
+    def test_manager_participant_called_twice_return_manager(self, mock_manager_llm):
+        fake_route_response = Route(
+            next="Critic", reason="The conversation needs a critical perspective."
+        )
+
+        mock_manager_llm.invoke.return_value = fake_route_response
+
+        state = {
+            "turns": 2,
+            "messages": [],
+            "next_speaker": "Critic",
+            "twice_invoked_in_a_row": True,
+        }
+
+        result = manager(state)
+
+        passed_prompts = mock_manager_llm.invoke.call_args.args[0]
+        system_message = passed_prompts[0]
+
+        self.assertEqual(result["next_speaker"], "manager")
+        self.assertIn(
+            "Given the conversation so far, you have chosen Critic twice in a row.",
+            system_message.content,
+        )
+
     def test_route_from_manager_ends(self):
         result = route_from_manager({"next_speaker": "FINISH"})
         self.assertEqual(result, END)
@@ -63,6 +90,18 @@ class TestGroupChatManager(unittest.TestCase):
     def test_make_participant_returns_node(self):
         node = make_participant("Alice", "A friendly AI assistant.")
         self.assertTrue(callable(node))
+
+    def test_check_same_participant_called_twice_in_row_return_true(self):
+        state = {"next_speaker": "Alice"}
+        result = check_same_participant_called_twice_in_row(state, "Alice")
+
+        self.assertTrue
+
+    def test_check_same_participant_called_twice_in_row_return_false(self):
+        state = {"next_speaker": "Bob"}
+        result = check_same_participant_called_twice_in_row(state, "Alice")
+
+        self.assertFalse(result)
 
     @patch("src.agents.groupchat.llm")
     def test_make_participant_node_behavior(self, mock_llm):

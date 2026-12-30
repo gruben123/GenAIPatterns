@@ -4,9 +4,14 @@ from langchain_core.messages import HumanMessage, AIMessage, BaseMessage, System
 from langgraph.graph import START, END, StateGraph
 
 from dotenv import load_dotenv
+from src.helpers.create_graph_image import render
 from src.llm.factory import LLMFactory as factory
 from src.llm.gemini_flash import GoogleLLM
-from src.prompt import get_participants_prompt, get_manager_prompt
+from src.prompt import (
+    get_participants_prompt,
+    get_manager_prompt,
+    get_duplicate_participant_prompt,
+)
 from src.state.group_chat_state import GroupChatState
 from src.models.route import Route
 
@@ -44,18 +49,39 @@ def manager(state: GroupChatState) -> dict:
     if turns >= MAX_TURNS:
         return {"next_speaker": "FINISH"}
 
+    system_prompt = (
+        f"{get_duplicate_participant_prompt(state['next_speaker']) if state.get('twice_invoked_in_a_row', False) else ''}"
+        + get_manager_prompt()
+    )
+
     decision: Route = manager_llm.invoke(
         [
-            SystemMessage(content=get_manager_prompt()),
+            SystemMessage(content=system_prompt),
             HumanMessage(
                 content=f"Conversation so far:\n{render_transcript(state['messages'])}"
             ),
         ]
     )
 
+    if check_same_participant_called_twice_in_row(state, decision.next):
+        return {"next_speaker": "manager", "twice_invoked_in_a_row": True}
+
     print(f"\n[manager] -> {decision.next} ({decision.reason})")
 
     return {"next_speaker": decision.next}
+
+
+def check_same_participant_called_twice_in_row(
+    state: GroupChatState, next_participant_name: str
+) -> bool:
+    """
+    Check if the participant just finished the action and not to call it twice in a row.
+    """
+
+    if state["next_speaker"] == next_participant_name:
+        return True
+
+    return False
 
 
 def route_from_manager(state: GroupChatState) -> str:
@@ -103,6 +129,7 @@ def build_graph():
         route_from_manager,
         {
             **{name: name for name in get_participants_prompt()},
+            "manager": "manager",
             END: END,
         },  # this will give {'Researcher':'Researcher', 'Writer':'Writer', 'Critic':'Critic', END:END} -> this third param maps from router_for_manager
     )
@@ -138,3 +165,5 @@ if __name__ == "__main__":
     print("=" * 70)
 
     print(render_transcript(final_state["messages"]))
+
+    render(app)

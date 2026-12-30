@@ -36,3 +36,12 @@ def get_manager_prompt() -> str:
     """
 
     return MANAGER_PROMPT
+
+
+def get_duplicate_participant_prompt(participant: str) -> str:
+    DUPLICATE_PARTICIPANT_PROMPT = f"""
+    Given the conversation so far, you have chosen {participant} twice in a row.  This is not allowed.
+    Please choose a different participant to speak next.
+    """
+
+    return DUPLICATE_PARTICIPANT_PROMPT
